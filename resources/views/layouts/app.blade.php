@@ -324,15 +324,7 @@
                         <i class="bi bi-file-earmark-text"></i> KRS
                     </a>
                 </li>
-                @if (Auth::check() && in_array(strtolower(Auth::user()->role ?? ''), ['mahasiswa', 'dosen']))
-                <li>
-                    <a class="sidebar-link {{ request()->is('kelas*') ? 'active' : '' }}" href="{{ action([App\Http\Controllers\KelasController::class, 'index']) }}">
-                        <i class="bi bi-calendar3"></i> Jadwal Kuliah
-                    </a>
-                </li>
-                @endif
-
-                @if (Auth::check() && strtolower(Auth::user()->role ?? '') === 'admin')
+                @if (Auth::check() && in_array(strtolower(Auth::user()->role ?? ''), ['admin', 'dosen']))
                 <div class="sidebar-category mt-3">Master Data</div>
                 <li>
                     <a class="sidebar-link {{ request()->is('dosen*') ? 'active' : '' }}" href="{{ action([App\Http\Controllers\DosenController::class, 'index']) }}">
@@ -359,11 +351,13 @@
                         <i class="bi bi-journal-bookmark-fill"></i> Data Kelas
                     </a>
                 </li>
+                @if (strtolower(Auth::user()->role) === 'admin')
                 <li>
                     <a class="sidebar-link {{ request()->is('user*') || request()->is('users*') ? 'active' : '' }}" href="{{ action([App\Http\Controllers\UserController::class, 'index']) }}">
                         <i class="bi bi-person-gear"></i> Data Pengguna
                     </a>
                 </li>
+                @endif
                 @endif
             </ul>
 

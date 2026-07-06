@@ -27,30 +27,29 @@ Route::middleware('auth')->group(function(){
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile/password', [ProfileController::class, 'updatePassword'])->name('profile.updatePassword');
 
-    Route::get('/kelas', [KelasController::class, 'index'])->name('kelas.index');
-    Route::get('/kelas/{kelas}', [KelasController::class, 'show'])->name('kelas.show');
-    Route::get('/matakuliah', [MataKuliahController::class, 'index'])->name('matakuliah.index');
-    Route::get('/matakuliah/{matakuliah}', [MataKuliahController::class, 'show'])->name('matakuliah.show');
+    Route::middleware('role:admin,dosen')->group(function () {
+        Route::resource('/mahasiswa', MahasiswaController::class)->only(['index', 'show']);
+        Route::resource('/dosen', DosenController::class)->only(['index', 'show']);
+        Route::resource('/matakuliah', MataKuliahController::class)->only(['index', 'show']);
+        Route::resource('/jurusan', JurusanController::class)->only(['index', 'show']);
+        Route::resource('/kelas', KelasController::class)->only(['index', 'show']);
+
+        Route::patch('/krs/{id}/status', [KRSController::class, 'updateStatus'])->name('krs.updateStatus');
+        Route::patch('/krs-detail/{id}/status', [KRSDetailController::class, 'updateStatus'])->name('krs-detail.updateStatus');
+    });
 
     Route::middleware('role:admin')->group(function () {
-        Route::resource('/mahasiswa', MahasiswaController::class);
-        Route::resource('/dosen', DosenController::class);
+        Route::resource('/mahasiswa', MahasiswaController::class)->except(['index', 'show']);
+        Route::resource('/dosen', DosenController::class)->except(['index', 'show']);
         Route::resource('/matakuliah', MataKuliahController::class)->except(['index', 'show']);
-        Route::resource('/jurusan', JurusanController::class);
+        Route::resource('/jurusan', JurusanController::class)->except(['index', 'show']);
         Route::resource('/kelas', KelasController::class)->except(['index', 'show']);
         Route::resource('/user', UserController::class);
     });
 
-    Route::get('/krs-print-all', [KRSController::class, 'printAll'])->name('krs.printAll');
-    Route::get('/krs/{id}/print', [KRSController::class, 'print'])->name('krs.print');
     Route::resource('/krs', KRSController::class);
     Route::post('/krs-detail', [KRSDetailController::class, 'store'])->name('krs-detail.store');
     Route::delete('/krs-detail/{id}', [KRSDetailController::class, 'destroy'])->name('krs-detail.destroy');
-    
-    Route::middleware('role:admin,dosen')->group(function () {
-        Route::patch('/krs/{id}/status', [KRSController::class, 'updateStatus'])->name('krs.updateStatus');
-        Route::patch('/krs-detail/{id}/status', [KRSDetailController::class, 'updateStatus'])->name('krs-detail.updateStatus');
-    });
 
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 });

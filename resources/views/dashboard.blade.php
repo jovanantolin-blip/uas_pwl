@@ -217,7 +217,7 @@
                             </div>
                             <div>
                                 <h6 class="fw-bold mb-1">Pengajuan & Riwayat KRS</h6>
-                                <p class="text-muted mb-0 small">Isi rencana studi & cetak bukti registrasi</p>
+                                <p class="text-muted mb-0 small">Kelola rencana studi & pantau persetujuan</p>
                             </div>
                         </div>
                         <a href="{{ action([App\Http\Controllers\KRSController::class, 'index']) }}" class="btn btn-success fw-bold px-4" style="background-color: #16a34a; border-color: #16a34a;">
@@ -232,14 +232,14 @@
                     <div class="d-flex align-items-center justify-content-between">
                         <div class="d-flex align-items-center">
                             <div class="rounded-3 p-3 me-3" style="background-color: #f0f9ff; color: #0284c7;">
-                                <i class="bi bi-calendar3 fs-2"></i>
+                                <i class="bi bi-person-circle fs-2"></i>
                             </div>
                             <div>
-                                <h6 class="fw-bold mb-1">Jadwal Kelas Ditawarkan</h6>
-                                <p class="text-muted mb-0 small">Lihat kuota kursi & jam perkuliahan</p>
+                                <h6 class="fw-bold mb-1">Profil & Akun Saya</h6>
+                                <p class="text-muted mb-0 small">Kelola informasi akun & kata sandi</p>
                             </div>
                         </div>
-                        <a href="{{ action([App\Http\Controllers\KelasController::class, 'index']) }}" class="btn btn-outline-info fw-bold px-4" style="color: #0284c7; border-color: #0284c7;">
+                        <a href="{{ route('profile.edit') }}" class="btn btn-outline-info fw-bold px-4" style="color: #0284c7; border-color: #0284c7;">
                             Lihat <i class="bi bi-arrow-right ms-1"></i>
                         </a>
                     </div>

@@ -9,9 +9,6 @@
         <p class="text-muted small mb-0">Daftar riwayat dan pengajuan Kartu Rencana Studi.</p>
     </div>
     <div class="d-flex gap-2">
-        <a href="{{ route('krs.printAll') }}" target="_blank" class="btn btn-outline-primary shadow-sm fw-bold">
-            <i class="bi bi-printer me-1"></i> Cetak Laporan
-        </a>
         @if(!Auth::check() || strtolower(Auth::user()->role) !== 'dosen')
         <a href="{{ action([App\Http\Controllers\KRSController::class, 'create']) }}" class="btn btn-primary-custom shadow-sm fw-bold">
             <i class="bi bi-plus-lg me-1"></i> Input KRS
@@ -64,9 +61,6 @@
                         <div class="d-flex justify-content-center action-btns gap-1">
                             <a href="{{ action([App\Http\Controllers\KRSController::class, 'show'], $k->id) }}" class="btn btn-sm btn-outline-primary fw-bold" title="Kelola & Detail">
                                 <i class="bi bi-folder2-open"></i> Detail
-                            </a>
-                            <a href="{{ route('krs.print', $k->id) }}" target="_blank" class="btn btn-sm btn-outline-secondary" title="Cetak KRS Ini">
-                                <i class="bi bi-printer"></i>
                             </a>
                             <form action="{{ action([App\Http\Controllers\KRSController::class, 'destroy'], $k->id) }}" method="post" class="d-inline" onsubmit="return confirm('Yakin ingin menghapus data KRS ini beserta seluruh kelas yang diambil?')">
                                 @csrf

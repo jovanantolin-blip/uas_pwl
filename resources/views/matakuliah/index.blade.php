@@ -18,6 +18,13 @@
     @endif
 </div>
 
+@if(session('success'))
+<div class="alert alert-success alert-dismissible fade show shadow-sm border-0 bg-success text-white mb-4" role="alert" style="border-radius: 12px;">
+    <i class="bi bi-check-circle-fill me-2"></i> {{ session('success') }}
+    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="alert" aria-label="Close"></button>
+</div>
+@endif
+
 <div class="card-premium shadow-sm">
     <div class="table-responsive">
         <table class="table table-premium mb-0 align-middle">

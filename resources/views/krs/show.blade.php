@@ -6,6 +6,7 @@
 @php
     $canApprove = false;
     $user = Auth::user();
+    $isDosen = $user && strtolower($user->role) === 'dosen';
     if ($user && strtolower($user->role) === 'admin') {
         $canApprove = true;
     } elseif ($user && strtolower($user->role) === 'dosen') {
@@ -17,11 +18,8 @@
 @endphp
 <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
     <div class="d-flex align-items-center">
-        <a href="{{ action([App\Http\Controllers\KRSController::class, 'index']) }}" class="btn btn-outline-secondary shadow-sm me-2">
+        <a href="{{ action([App\Http\Controllers\KRSController::class, 'index']) }}" class="btn btn-outline-secondary shadow-sm me-3">
             <i class="bi bi-arrow-left me-1"></i> Kembali
-        </a>
-        <a href="{{ url('/krs/' . $krs->id . '/print') }}" target="_blank" class="btn btn-outline-primary shadow-sm me-3">
-            <i class="bi bi-printer me-1"></i> Cetak Laporan
         </a>
         <h3 class="fw-bold text-dark mb-0">Detail Kartu Rencana Studi</h3>
     </div>
@@ -134,9 +132,11 @@
             <div class="card-body-premium">
                 <div class="d-flex justify-content-between align-items-center mb-3">
                     <h5 class="fw-bold text-info mb-0"><i class="bi bi-info-circle me-2"></i>Informasi Akademik</h5>
+                    @if(!$isDosen)
                     <a href="{{ action([App\Http\Controllers\KRSController::class, 'edit'], $krs->id) }}" class="btn btn-outline-secondary btn-sm fw-bold" title="Edit Header KRS">
                         <i class="bi bi-pencil me-1"></i> Edit
                     </a>
+                    @endif
                 </div>
                 <table class="table table-borderless table-sm mb-0">
                     <tr>
@@ -163,9 +163,11 @@
 <div class="card-premium shadow-sm">
     <div class="card-header-premium d-flex justify-content-between align-items-center flex-wrap gap-2">
         <h5 class="card-title-premium mb-0"><i class="bi bi-list-check me-2"></i>Daftar Mata Kuliah Diambil</h5>
+        @if(!$isDosen)
         <button type="button" class="btn btn-primary-custom btn-sm fw-bold shadow-sm" data-bs-toggle="modal" data-bs-target="#modalTambahKelas">
             <i class="bi bi-plus-circle me-1"></i> Tambah Mata Kuliah
         </button>
+        @endif
     </div>
     <div class="table-responsive">
         <table class="table table-premium mb-0 align-middle">
@@ -220,6 +222,7 @@
                             </form>
                         </div>
                         @endif
+                        @if(!$isDosen)
                         <form action="{{ route('krs-detail.destroy', $k->id) }}" method="POST" class="d-inline" onsubmit="return confirm('Apakah Anda yakin ingin menghapus mata kuliah ini dari KRS?');">
                             @csrf
                             @method('DELETE')
@@ -227,6 +230,7 @@
                                 <i class="bi bi-trash"></i>
                             </button>
                         </form>
+                        @endif
                     </td>
                 </tr>
                 @endforeach
